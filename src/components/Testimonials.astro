@@ -1,5 +1,4 @@
 ---
-import DraftBadge from './DraftBadge.astro';
 import { published } from '@/config/site';
 import { testimonials } from '@/data/testimonials';
 
@@ -7,7 +6,7 @@ const items = published(testimonials);
 ---
 
 {items.length > 0 && (
-  <section class="section band" aria-labelledby="avis-titre">
+  <section class="section" aria-labelledby="avis-titre">
     <div class="container">
       <div class="section-head" data-reveal>
         <p class="eyebrow">Avis clients</p>
@@ -16,12 +15,15 @@ const items = published(testimonials);
       <ul class="quotes">
         {items.map((item, index) => (
           <li data-reveal style={`--i:${index}`}>
-            <figure class="quote">
-              {item.draft && <DraftBadge />}
+            <figure class:list={['quote', { 'quote--blue on-dark': index === 0 }]}>
+              <span class="quote__mark" aria-hidden="true">”</span>
               <blockquote><p>{item.quote}</p></blockquote>
               <figcaption>
-                <strong>{item.name}</strong>
-                <span>{item.role}</span>
+                <span class="quote__avatar" aria-hidden="true">{item.name.replace(/^(Le|La|L’)\s*/i, '').charAt(0).toUpperCase()}</span>
+                <span class="quote__who">
+                  <strong>{item.name}</strong>
+                  <span>{item.role}</span>
+                </span>
                 <span class="tag">{item.context}</span>
               </figcaption>
             </figure>
@@ -33,12 +35,27 @@ const items = published(testimonials);
 )}
 
 <style>
-  .quotes { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-  .quote { display: grid; gap: var(--space-4); align-content: start; justify-items: start; height: 100%; margin: 0; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow-card); }
-  blockquote { margin: 0; font-size: 1.04rem; line-height: 1.55; color: var(--text); }
-  blockquote p::before { content: '« '; color: var(--highlight); }
-  blockquote p::after { content: ' »'; color: var(--highlight); }
-  figcaption { display: grid; gap: 0.3rem; justify-items: start; margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--line); width: 100%; font-size: 0.88rem; color: var(--text-muted); }
-  figcaption strong { font-family: var(--font-display); font-weight: 600; font-size: 0.96rem; color: var(--text); }
-  figcaption .tag { margin-top: 0.3rem; }
+  .quotes { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .quote {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    height: 100%;
+    margin: 0;
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .quote--blue { background: var(--brand-gradient); border-color: transparent; box-shadow: var(--shadow-float); }
+  .quote__mark { display: block; height: 2.2rem; font-family: var(--font-display); font-size: 5rem; font-weight: 800; line-height: 1; color: var(--azure); opacity: 0.35; }
+  .quote--blue .quote__mark { color: var(--cyan); opacity: 0.9; }
+  blockquote { margin: 0; font-size: var(--step-1); line-height: 1.5; color: var(--text); }
+  figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: auto; padding-top: var(--space-5); border-top: 1px solid var(--line); }
+  .quote__avatar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border-radius: 50%; background: var(--surface-2); font-family: var(--font-display); font-weight: 800; color: var(--highlight); }
+  .quote__who { display: grid; flex: 1; min-width: 9rem; font-size: 0.88rem; color: var(--text-muted); }
+  .quote__who strong { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--text); }
 </style>

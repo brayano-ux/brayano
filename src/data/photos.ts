@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { ServiceSlug } from './services';
-import hero from '@/assets/photos/hero.jpg';
+import hero from '@/assets/photos/hero.webp';
 import campagne from '@/assets/photos/campagne.jpg';
 import formationIa from '@/assets/photos/formation-ia.png';
 import sitesWeb from '@/assets/photos/sites-web.png';
@@ -39,13 +39,7 @@ const ccBy2 = { license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/l
 export const photos: Partial<Record<PhotoKey, Photo>> = {
   hero: {
     src: hero,
-    alt: 'Deux personnes se serrent la main au-dessus d’un ordinateur portable.',
-    credit: {
-      title: 'Agreeing on a business plan at home',
-      author: 'Shixart1985',
-      ...ccBy2,
-      source: 'https://commons.wikimedia.org/wiki/File:Agreeing_on_a_business_plan_at_home.jpg',
-    },
+    alt: 'Brayan Ulrich Nzomo Kameni, en costume, explique un projet à un client devant un ordinateur portable.',
   },
   'formation-ia': {
     src: formationIa,

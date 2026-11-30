@@ -1,13 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import HeroVisual from './HeroVisual.astro';
 import { site } from '@/config/site';
+import { photos } from '@/data/photos';
+import { getProject } from '@/data/projects';
 import { whatsappLink } from '@/lib/whatsapp';
+
+const photo = photos.hero;
+const campaign = getProject('campagne-pure-molecule');
 ---
 
-<section class="hero">
-  <div class="hero__bg" aria-hidden="true"></div>
-  <div class="container hero__grid">
+<section class="hero on-dark">
+  <div class="container hero__inner">
     <div class="hero__copy">
       <p class="eyebrow hero__in" style="--i:0">{site.name} · {site.tagline}</p>
       <h1 class="hero__in" style="--i:1">
@@ -22,54 +26,101 @@ import { whatsappLink } from '@/lib/whatsapp';
           <Icon name="whatsapp" />
           Discuter de mon projet
         </a>
-        <a class="btn btn--ghost" href="/realisations">
+        <a class="btn btn--primary" href="/realisations">
           Découvrir mes réalisations
           <Icon name="arrow" />
         </a>
       </div>
     </div>
-    <div class="hero__visual hero__in" style="--i:2">
-      <HeroVisual />
-    </div>
   </div>
+
+  {photo && (
+    <div class="hero__media hero__in" style="--i:1">
+      <Image src={photo.src} alt={photo.alt} widths={[480, 800, 1100, 1448]} sizes="(min-width: 62rem) 64vw, 100vw" loading="eager" fetchpriority="high" />
+      <ul class="hero__badges">
+        {campaign && (
+          <li class="hero__badge">
+            <span class="hero__badge-mark" aria-hidden="true"><Icon name="check" /></span>
+            <span><strong>{campaign.metrics[0]?.value} conversations WhatsApp</strong>générées par une campagne en 30 jours</span>
+          </li>
+        )}
+        <li class="hero__badge hero__badge--light">
+          <i aria-hidden="true"></i>
+          <span><strong>Brayano IA</strong>mon assistant WhatsApp, en ligne</span>
+        </li>
+      </ul>
+    </div>
+  )}
 </section>
 
 <style>
   .hero {
     position: relative;
-    margin-top: calc(-1 * var(--header-h));
-    padding-top: calc(var(--header-h) + clamp(2.5rem, 1rem + 6vw, 6rem));
-    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
-    overflow: clip;
-  }
-  .hero__bg {
-    position: absolute;
-    inset: 0;
     background:
-      radial-gradient(62rem 36rem at 82% 6%, rgb(37 99 235 / 0.14), transparent 62%),
-      radial-gradient(40rem 26rem at 2% 96%, rgb(2 132 199 / 0.08), transparent 62%),
-      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 4.5rem,
-      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 4.5rem 100%;
-    mask-image: linear-gradient(to bottom, #000 55%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+      radial-gradient(34rem 26rem at 0% 0%, var(--navy), transparent 70%),
+      var(--royal);
+    overflow: clip;
+    padding-bottom: 5.5rem;
   }
-  .hero__grid { position: relative; display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
+  .hero__inner { position: relative; z-index: 1; padding-top: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
   .hero__copy { display: grid; gap: var(--space-5); justify-items: start; }
-  .hero__copy .lead { max-width: 34rem; }
+  .hero h1 { font-size: clamp(2.3rem, 1.4rem + 4vw, 4.4rem); line-height: 1.04; }
   .hero__accent {
-    background: linear-gradient(100deg, var(--sky), var(--accent) 55%, var(--violet));
+    background: linear-gradient(100deg, var(--cyan), #a9ecff);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+  .hero__copy .lead { max-width: 34rem; color: var(--text-muted); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+
+  /* Mobile et tablette : la photo vient sous le texte, dans un cadre arrondi. */
+  .hero__media { position: relative; margin: var(--space-6) var(--gutter) 0; border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 4 / 3; }
+  .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 62% 22%; }
+  .hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 16 79 / 0.6), transparent 45%); pointer-events: none; }
+
+  .hero__badges { position: absolute; inset: auto 0.75rem 0.75rem 0.75rem; z-index: 1; display: grid; gap: 0.5rem; justify-items: start; }
+  .hero__badge {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: var(--radius-m);
+    background: rgb(0 16 79 / 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 0.8rem;
+    line-height: 1.3;
+    color: #dbe5fb;
+  }
+  .hero__badge strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; color: #fff; }
+  .hero__badge-mark { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; flex: none; border-radius: 0.6rem; background: var(--cyan); color: var(--navy); }
+  .hero__badge-mark :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .hero__badge--light { display: none; background: #fff; border-color: transparent; color: var(--text-dim, #5b6788); padding-left: 0.9rem; box-shadow: 0 14px 30px -14px rgb(0 16 79 / 0.6); }
+  .hero__badge--light span { color: #3f4d6e; }
+  .hero__badge--light strong { color: #071734; }
+  .hero__badge--light i { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--whatsapp); box-shadow: 0 0 0 4px rgb(37 211 102 / 0.2); }
 
   @media (max-width: 30rem) {
     .hero__actions { width: 100%; }
     .hero__actions .btn { flex: 1 1 100%; }
   }
+
+  /* Grand écran : la photo occupe la droite du premier écran et se fond dans le bleu. */
   @media (min-width: 62rem) {
-    .hero__grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
+    .hero { padding-bottom: 0; }
+    .hero__inner { display: flex; align-items: center; min-height: clamp(36rem, 78vh, 46rem); padding-block: 4rem 9rem; }
+    .hero__copy { max-width: 37rem; }
+    .hero__media { position: absolute; inset: 0 0 0 auto; width: 64%; margin: 0; border-radius: 0; aspect-ratio: auto; }
+    .hero__media::after {
+      background:
+        linear-gradient(90deg, var(--royal) 0%, rgb(2 43 147 / 0.86) 16%, rgb(14 86 191 / 0.4) 44%, rgb(23 117 223 / 0) 72%),
+        linear-gradient(0deg, rgb(0 16 79 / 0.55), transparent 30%);
+    }
+    .hero__badges { inset: 0; display: block; }
+    .hero__badge { position: absolute; right: 5%; top: 12%; }
+    .hero__badge--light { display: flex; right: 14%; top: auto; bottom: 26%; }
   }
 
   /* Entrée du hero : jouée au chargement, sans dépendre de JavaScript. */
@@ -78,9 +129,15 @@ import { whatsappLink } from '@/lib/whatsapp';
       animation: hero-in 900ms var(--ease-out) both;
       animation-delay: calc(var(--i) * 90ms + 60ms);
     }
+    .hero__badge { animation: hero-float 7s ease-in-out infinite; }
+    .hero__badge--light { animation-delay: -3s; }
   }
   @keyframes hero-in {
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes hero-float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -7px, 0); }
   }
 </style>

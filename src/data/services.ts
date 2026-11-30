@@ -16,6 +16,9 @@ export interface Service {
   summary: string;
   /** Bénéfice commercial concret, formulé sans promesse de résultat. */
   benefit: string;
+  /** Situation de départ et situation visée, pour le bloc « Avant / Après » de l'accueil. */
+  before: string;
+  after: string;
   cta: string;
   intent: WhatsAppIntent;
   /** Page détaillée */
@@ -40,6 +43,8 @@ export const services: Service[] = [
     title: 'Création de sites web',
     summary: 'Sites vitrines, sites d’entreprise, catalogues en ligne et applications accessibles depuis un navigateur.',
     benefit: 'Vos clients trouvent vos informations, vos offres et le moyen de vous écrire, à toute heure.',
+    before: 'Vos clients vous cherchent en ligne et ne trouvent rien de clair.',
+    after: 'Un site qui présente votre activité et leur permet de vous écrire.',
     cta: 'Parler de mon site web',
     intent: 'site',
     intro:
@@ -72,6 +77,8 @@ export const services: Service[] = [
     title: 'Publicité Facebook et Instagram',
     summary: 'Définition de l’audience, préparation des visuels et des messages, mise en ligne puis suivi de la campagne.',
     benefit: 'Des personnes intéressées vous écrivent sur WhatsApp, avec un coût par conversation que vous suivez.',
+    before: 'Vos publications ne touchent que vos abonnés.',
+    after: 'Des annonces montrées aux bonnes personnes, qui vous écrivent sur WhatsApp.',
     cta: 'Discuter de ma campagne',
     intent: 'publicite',
     intro:
@@ -106,6 +113,8 @@ export const services: Service[] = [
     title: 'Développement logiciel',
     summary: 'Applications et outils de gestion conçus à partir de votre manière de travailler, testés avant la livraison.',
     benefit: 'Un outil adapté à votre activité, au lieu d’adapter votre activité à un outil générique.',
+    before: 'Tout se gère sur papier, dans des cahiers ou des fichiers Excel.',
+    after: 'Un outil conçu pour votre façon de travailler.',
     cta: 'Présenter mon projet',
     intent: 'logiciel',
     intro:
@@ -137,6 +146,8 @@ export const services: Service[] = [
     title: 'Automatisation et IA',
     summary: 'Réponses aux demandes courantes, préparation de contenus, organisation de l’information : les tâches répétitives d’abord.',
     benefit: 'Moins de temps passé à répéter les mêmes gestes, plus de temps pour vos clients.',
+    before: 'Vous répétez chaque jour les mêmes réponses et les mêmes gestes.',
+    after: 'Les tâches répétitives sont prises en charge, et vous gardez la main.',
     cta: 'Identifier les tâches à automatiser',
     intent: 'automatisation',
     intro:
@@ -168,6 +179,8 @@ export const services: Service[] = [
     title: 'Visibilité sur Google',
     summary: 'Création ou optimisation de votre fiche Google Business Profile : coordonnées, horaires, photos, descriptions, avis.',
     benefit: 'Des informations exactes et cohérentes lorsqu’un client vous cherche. Aucun classement n’est garanti.',
+    before: 'Sur Google, vos horaires et votre adresse sont absents ou faux.',
+    after: 'Une fiche d’établissement complète, exacte et à jour.',
     cta: 'Améliorer ma visibilité locale',
     intent: 'google',
     intro:
@@ -201,6 +214,8 @@ export const services: Service[] = [
     title: 'Formation pratique en IA',
     summary: 'Pour les entrepreneurs équipés d’un ordinateur : rédiger, préparer des supports, organiser son travail, vérifier les résultats.',
     benefit: 'Vous repartez avec des méthodes applicables à votre activité, adaptées à votre niveau.',
+    before: 'Vous entendez parler de l’IA sans savoir par où commencer.',
+    after: 'Des méthodes concrètes, appliquées à votre propre activité.',
     cta: 'Demander des informations',
     intent: 'formation',
     intro:

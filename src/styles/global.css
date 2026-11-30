@@ -29,7 +29,7 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -37,7 +37,7 @@ h3 {
 
 h1 { font-size: var(--step-4); }
 h2 { font-size: var(--step-3); }
-h3 { font-size: var(--step-1); line-height: 1.25; letter-spacing: -0.015em; }
+h3 { font-size: var(--step-1); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
 
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -53,7 +53,7 @@ a { color: inherit; }
   border-radius: 4px;
 }
 
-::selection { background: rgb(37 99 235 / 0.22); }
+::selection { background: rgb(23 117 223 / 0.25); }
 
 .container {
   width: min(100% - 2 * var(--gutter), var(--container));
@@ -164,8 +164,14 @@ a { color: inherit; }
 .btn .arrow { transition: transform var(--dur) var(--ease-out); }
 .btn:hover .arrow { transform: translateX(3px); }
 
-.btn--primary { box-shadow: var(--glow-accent); }
-.btn--primary:hover { background: var(--accent-deep); }
+.btn--primary { background: linear-gradient(90deg, var(--royal), #173ec2); box-shadow: var(--glow-accent); }
+/* Sur fond bleu, le bouton principal passe en blanc. */
+.on-dark .btn--primary { background: #ffffff; --btn-ink: var(--royal); box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.5); }
+.on-dark .btn--primary:hover { background: #e9f0ff; }
+.on-dark .btn--ghost { background: rgb(255 255 255 / 0.08); }
+.on-dark .btn--ghost:hover { background: rgb(255 255 255 / 0.16); border-color: #ffffff; }
+.on-dark .tag { color: var(--text); }
+.btn--primary:hover { background: linear-gradient(90deg, var(--accent-deep), var(--royal)); }
 .btn--whatsapp { --btn-bg: var(--whatsapp); --btn-ink: var(--whatsapp-ink); box-shadow: 0 12px 28px -14px rgb(18 140 68 / 0.6); }
 .btn--ghost { --btn-bg: transparent; --btn-ink: var(--text); border-color: var(--line-strong); }
 .btn--ghost { background: var(--surface); }
@@ -286,7 +292,19 @@ a { color: inherit; }
   background: var(--bg-raised);
 }
 
-.band { background: var(--bg-raised); border-block: 1px solid var(--line); }
+.band { background: var(--bg-raised); }
+
+/* Panneau bleu : grand bloc de couleur arrondi, posé dans la largeur du site. */
+.panel {
+  position: relative;
+  padding: clamp(2.25rem, 1.5rem + 4vw, 5rem) clamp(1.25rem, 4vw, 4rem);
+  border-radius: calc(var(--radius-l) * 1.5);
+  background:
+    radial-gradient(40rem 22rem at 100% 0%, rgb(31 143 249 / 0.55), transparent 65%),
+    var(--brand-gradient);
+  overflow: hidden;
+  isolation: isolate;
+}
 
 /* Texte long : pages légales */
 .prose { max-width: 44rem; display: grid; gap: var(--space-4); }

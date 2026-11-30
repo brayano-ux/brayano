@@ -1,23 +1,29 @@
 /* Jetons de design : toute couleur, tout espacement et toute durée du site se règle ici. */
 :root {
-  /* Couleurs — thème clair */
+  /* Couleurs — fond clair, bleu roi en couleur de marque */
   --bg: #ffffff;
-  --bg-raised: #f4f7fc;
+  --bg-raised: #f7f9ff;
   --surface: #ffffff;
-  --surface-2: #eaf0fa;
-  --line: rgb(13 38 89 / 0.1);
-  --line-strong: rgb(13 38 89 / 0.2);
-  --field-border: #8490ab;
-  --text: #0a1a3a;
-  --text-muted: #44537a;
-  --text-dim: #5b6a8d;
-  --accent: #2563eb;
-  --accent-strong: #2563eb;
-  --accent-deep: #1d4fd8;
+  --surface-2: #eef3ff;
+  --line: rgb(2 43 147 / 0.1);
+  --line-strong: rgb(2 43 147 / 0.2);
+  --field-border: #7f8cab;
+  --text: #071734;
+  --text-muted: #3f4d6e;
+  --text-dim: #5b6788;
+  /* Gamme de bleus, du plus sombre au plus clair. */
+  --navy: #00104f;
+  --royal: #022b93;
+  --blue: #0e56bf;
+  --azure: #1775df;
+  --sky: #1f8ff9;
+  --cyan: #37d9fd;
+  --accent: var(--azure);
+  --accent-strong: var(--royal);
+  --accent-deep: #001f78;
   /* Couleur de mise en avant lisible sur le fond : surtitres, liens, puces. */
-  --highlight: #1558d6;
-  --sky: #0284c7;
-  --violet: #6d5df6;
+  --highlight: var(--blue);
+  --brand-gradient: linear-gradient(125deg, var(--navy), var(--royal) 45%, var(--blue));
   --danger: #b42318;
   --danger-line: #d92d20;
   --whatsapp: #25d366;
@@ -52,9 +58,9 @@
   --radius-m: 0.9rem;
   --radius-l: 1.4rem;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgb(13 38 89 / 0.05), 0 14px 34px -20px rgb(13 38 89 / 0.28);
-  --shadow-float: 0 28px 60px -28px rgb(13 38 89 / 0.4), 0 0 0 1px var(--line);
-  --glow-accent: 0 12px 28px -12px rgb(37 99 235 / 0.6);
+  --shadow-card: 0 1px 2px rgb(2 43 147 / 0.05), 0 16px 36px -22px rgb(2 43 147 / 0.35);
+  --shadow-float: 0 30px 64px -30px rgb(0 16 79 / 0.5), 0 0 0 1px var(--line);
+  --glow-accent: 0 12px 28px -12px rgb(2 43 147 / 0.65);
 
   /* Mouvement */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -70,15 +76,15 @@
  * la classe redéfinit les jetons, les composants n'ont rien à savoir.
  */
 .on-dark {
-  --bg: #061433;
-  --bg-raised: #08193f;
-  --surface: #0c214d;
-  --surface-2: #11295c;
-  --line: rgb(160 188 255 / 0.15);
-  --line-strong: rgb(160 188 255 / 0.3);
-  --text: #eef1f7;
-  --text-muted: #b9c5e2;
-  --text-dim: #93a3cb;
-  --highlight: #5cdcff;
+  --bg: #00104f;
+  --bg-raised: #000c3d;
+  --surface: rgb(255 255 255 / 0.07);
+  --surface-2: rgb(255 255 255 / 0.12);
+  --line: rgb(255 255 255 / 0.14);
+  --line-strong: rgb(255 255 255 / 0.3);
+  --text: #ffffff;
+  --text-muted: #d6e0f8;
+  --text-dim: #a9b9e0;
+  --highlight: var(--cyan);
   color: var(--text);
 }
