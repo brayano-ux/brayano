@@ -111,16 +111,27 @@ const campaign = getProject('campagne-pure-molecule');
   @media (min-width: 62rem) {
     .hero { padding-bottom: 0; }
     .hero__inner { display: flex; align-items: center; min-height: clamp(36rem, 78vh, 46rem); padding-block: 4rem 9rem; }
-    .hero__copy { max-width: 37rem; }
+    .hero__copy { max-width: 37rem; text-shadow: 0 2px 22px rgb(0 16 79 / 0.75), 0 0 2px rgb(0 16 79 / 0.5); }
+    .hero__copy :global(.btn) { text-shadow: none; }
+    .hero__accent { filter: drop-shadow(0 2px 14px rgb(0 16 79 / 0.7)); text-shadow: none; }
     .hero__media { position: absolute; inset: 0 0 0 auto; width: 64%; margin: 0; border-radius: 0; aspect-ratio: auto; }
     .hero__media::after {
       background:
-        linear-gradient(90deg, var(--royal) 0%, rgb(2 43 147 / 0.86) 16%, rgb(14 86 191 / 0.4) 44%, rgb(23 117 223 / 0) 72%),
-        linear-gradient(0deg, rgb(0 16 79 / 0.55), transparent 30%);
+        linear-gradient(90deg, var(--royal) 0%, rgb(2 43 147 / 0.82) 12%, rgb(14 86 191 / 0.36) 34%, rgb(23 117 223 / 0) 58%),
+        linear-gradient(0deg, rgb(0 16 79 / 0.5), transparent 26%);
     }
     .hero__badges { inset: 0; display: block; }
     .hero__badge { position: absolute; right: 5%; top: 12%; }
     .hero__badge--light { display: flex; right: 14%; top: auto; bottom: 26%; }
+  }
+
+  /* Écran large : le client assis à gauche de la photo entre dans le cadre, le voile bleu s'allège pour le laisser voir. */
+  @media (min-width: 80rem) {
+    .hero__media::after {
+      background:
+        linear-gradient(90deg, var(--royal) 0%, rgb(2 43 147 / 0.78) 7%, rgb(2 43 147 / 0.46) 15%, rgb(14 86 191 / 0.14) 26%, rgb(23 117 223 / 0) 40%),
+        linear-gradient(0deg, rgb(0 16 79 / 0.5), transparent 26%);
+    }
   }
 
   /* Entrée du hero : jouée au chargement, sans dépendre de JavaScript. */
