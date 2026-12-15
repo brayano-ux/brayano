@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '@/assets/equipe/brayano.jpg';
-import { site } from '@/config/site';
+import { site, keyFigures } from '@/config/site';
 import { publishedProjects, getProject, projectPath } from '@/data/projects';
 
 const sites = publishedProjects.filter((project) => project.url);
@@ -16,16 +16,12 @@ const campaign = getProject('campagne-pure-molecule');
         <p class="proof__label">réalisations en ligne, que vous pouvez ouvrir et tester vous-même.</p>
         <a class="proof__link" href="/realisations">Voir les réalisations</a>
       </li>
-      {campaign && (
-        <li data-reveal style="--i:1">
-          <p class="proof__value">{campaign.metrics[0]?.value}</p>
-          <p class="proof__label">
-            conversations WhatsApp démarrées en 30 jours par une campagne Meta, à {campaign.metrics[1]?.value} l’unité.
-          </p>
-          <p class="proof__note">Une conversation démarrée est une prise de contact, pas une vente.</p>
-          <a class="proof__link" href={projectPath(campaign)}>Lire l’étude de cas</a>
-        </li>
-      )}
+      <li data-reveal style="--i:1">
+        <p class="proof__value">{keyFigures.whatsappConversations}</p>
+        <p class="proof__label">conversations WhatsApp générées par mes campagnes publicitaires sur Facebook et Instagram.</p>
+        <p class="proof__note">Une conversation démarrée est une prise de contact, pas une vente.</p>
+        {campaign && <a class="proof__link" href={projectPath(campaign)}>Lire une étude de cas</a>}
+      </li>
       <li data-reveal style="--i:2">
         <p class="proof__value proof__value--text">Brayano IA</p>
         <p class="proof__label">Mon propre produit : conçu, développé et exploité par mes soins.</p>

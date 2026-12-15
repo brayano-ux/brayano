@@ -1,13 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { site } from '@/config/site';
+import { site, keyFigures } from '@/config/site';
 import { photos } from '@/data/photos';
-import { getProject } from '@/data/projects';
 import { whatsappLink } from '@/lib/whatsapp';
 
 const photo = photos.hero;
-const campaign = getProject('campagne-pure-molecule');
 ---
 
 <section class="hero on-dark">
@@ -38,12 +36,10 @@ const campaign = getProject('campagne-pure-molecule');
     <div class="hero__media hero__in" style="--i:1">
       <Image src={photo.src} alt={photo.alt} widths={[480, 800, 1100, 1448]} sizes="(min-width: 62rem) 64vw, 100vw" loading="eager" fetchpriority="high" />
       <ul class="hero__badges">
-        {campaign && (
-          <li class="hero__badge">
-            <span class="hero__badge-mark" aria-hidden="true"><Icon name="check" /></span>
-            <span><strong>{campaign.metrics[0]?.value} conversations WhatsApp</strong>générées par une campagne en 30 jours</span>
-          </li>
-        )}
+        <li class="hero__badge">
+          <span class="hero__badge-mark" aria-hidden="true"><Icon name="check" /></span>
+          <span><strong>{keyFigures.whatsappConversations} conversations WhatsApp</strong>générées par mes campagnes publicitaires</span>
+        </li>
         <li class="hero__badge hero__badge--light">
           <i aria-hidden="true"></i>
           <span><strong>Brayano IA</strong>mon assistant WhatsApp, en ligne</span>

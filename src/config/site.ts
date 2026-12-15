@@ -44,6 +44,16 @@ export const site = {
   },
 } as const;
 
+/**
+ * Chiffres clés mis en avant sur l'accueil.
+ * `whatsappConversations` : total communiqué par le fondateur le 15 décembre 2026. Aucune capture du
+ * Gestionnaire de publicités ne documente ce total ; l'étude de cas Pure Molecule (src/data/projects.ts)
+ * garde, elle, le chiffre de sa capture (139 sur 30 jours).
+ */
+export const keyFigures = {
+  whatsappConversations: '500',
+} as const;
+
 /** Garde uniquement les contenus validés pour publication. */
 export function published<T extends { draft?: boolean }>(items: readonly T[]): T[] {
   return items.filter((item) => !item.draft);
